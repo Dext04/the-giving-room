@@ -1,0 +1,280 @@
+/* ============================================
+   THE GIVING ROOM - Responsive Stylesheet
+   ============================================ */
+
+/* ---------- Tablet (max-width: 1024px) ---------- */
+@media (max-width: 1024px) {
+  :root {
+    --space-xl: 5rem;
+    --space-2xl: 7rem;
+  }
+
+  .content-block {
+    gap: var(--space-md);
+  }
+
+  .venue-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .experience-grid {
+    gap: var(--space-sm);
+  }
+
+  .experience-card {
+    padding: var(--space-md);
+  }
+
+  .footer__top {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .footer__nav {
+    gap: var(--space-md);
+  }
+}
+
+
+/* ---------- Mobile Large (max-width: 768px) ---------- */
+@media (max-width: 768px) {
+  :root {
+    --space-lg: 3rem;
+    --space-xl: 4rem;
+    --space-2xl: 5rem;
+    --header-height: 70px;
+  }
+
+  /* Navigation */
+  .nav-desktop {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-mobile {
+    display: flex;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 80vh;
+  }
+
+  .hero--full {
+    min-height: 90vh;
+  }
+
+  .hero--medium {
+    min-height: 55vh;
+  }
+
+  /* Content Blocks */
+  .content-block {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .content-block--reverse {
+    direction: ltr;
+  }
+
+  .content-block__image {
+    order: -1;
+  }
+
+  .content-block__image .img-placeholder {
+    min-height: 320px;
+  }
+
+  /* Photo Grid */
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .photo-grid__item:nth-child(1) .img-placeholder,
+  .photo-grid__item:nth-child(2) .img-placeholder,
+  .photo-grid__item:nth-child(4) .img-placeholder,
+  .photo-grid__item:nth-child(5) .img-placeholder {
+    aspect-ratio: 1/1;
+  }
+
+  /* Experience Grid */
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Venue Grid */
+  .venue-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-sm);
+  }
+
+  .venue-card {
+    padding: var(--space-md);
+  }
+
+  /* Includes List */
+  .includes-list {
+    grid-template-columns: 1fr;
+  }
+
+  /* Form */
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  /* Footer */
+  .footer__bottom {
+    flex-direction: column;
+    gap: var(--space-xs);
+    text-align: center;
+  }
+
+  .footer__nav {
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  /* Blockquote */
+  blockquote {
+    padding-left: var(--space-sm);
+    margin: var(--space-md) 0;
+  }
+}
+
+
+/* ---------- Mobile Small (max-width: 480px) ---------- */
+@media (max-width: 480px) {
+  :root {
+    --space-lg: 2.5rem;
+    --space-xl: 3.5rem;
+    --space-2xl: 4rem;
+  }
+
+  .container {
+    padding: 0 var(--space-sm);
+  }
+
+  .hero {
+    min-height: 75vh;
+  }
+
+  .hero--full {
+    min-height: 85vh;
+  }
+
+  /* Photo grid single column */
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+  }
+
+  /* Venue single column */
+  .venue-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Buttons full width on small screens */
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero__cta .btn {
+    width: auto;
+  }
+
+  /* Smaller hero content */
+  .brand-mark--large {
+    font-size: clamp(2.4rem, 10vw, 3.5rem);
+  }
+
+  .hero__tagline {
+    font-size: 1rem;
+  }
+
+  /* Experience cards */
+  .experience-card {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  /* Footer nav stacked */
+  .footer__nav {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  /* CTA Banner */
+  .cta-banner {
+    padding: var(--space-xl) var(--space-sm);
+  }
+}
+
+
+/* ---------- Large Screens (min-width: 1400px) ---------- */
+@media (min-width: 1400px) {
+  html {
+    font-size: 17px;
+  }
+
+  .hero {
+    min-height: 92vh;
+  }
+}
+
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .stagger-children > * {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ---------- Print Styles ---------- */
+@media print {
+  .site-header,
+  .hamburger,
+  .nav-mobile,
+  .cta-banner,
+  .video-section {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  body::after {
+    display: none;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 2rem 0;
+  }
+
+  .section {
+    padding: 2rem 0;
+  }
+}
