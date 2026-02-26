@@ -15,7 +15,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
@@ -23,38 +23,22 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='28'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
-
-  <style>
-    .contact-layout {
-      display: grid;
-      grid-template-columns: 1fr 380px;
-      gap: var(--space-xl);
-      align-items: start;
-    }
-
-    @media (max-width: 768px) {
-      .contact-layout {
-        grid-template-columns: 1fr;
-        gap: var(--space-lg);
-      }
-    }
-  </style>
 </head>
 <body>
 
   <!-- ========== HEADER ========== -->
-  <header class="site-header">
-    <div class="container container--wide">
+  <header class="site-header" id="siteHeader">
+    <div class="header__inner">
       <a href="index.html" class="site-logo">The <span>Giving</span> Room</a>
 
-      <nav class="nav-desktop">
+      <nav class="nav-desktop" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="what-it-is.html">What It Is</a>
         <a href="host.html">Host</a>
         <a href="contact.html" class="active">Contact</a>
       </nav>
 
-      <button class="hamburger" aria-label="Toggle navigation">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -62,8 +46,8 @@
     </div>
   </header>
 
-  <!-- Mobile Nav -->
-  <nav class="nav-mobile">
+  <!-- Mobile Nav Overlay -->
+  <nav class="nav-mobile" id="navMobile" aria-label="Mobile navigation">
     <a href="index.html">Home</a>
     <a href="what-it-is.html">What It Is</a>
     <a href="host.html">Host</a>
@@ -72,14 +56,14 @@
 
 
   <!-- ========== HERO ========== -->
-  <section class="hero hero--medium" style="min-height: 45vh;">
+  <section class="hero hero--compact">
     <div class="hero__bg">
-      <div class="hero__bg-placeholder" style="background: linear-gradient(135deg, var(--color-light-accent) 0%, #DDD5CC 50%, var(--color-muted) 100%);">[CONTACT_HERO_IMAGE]</div>
+      <div class="hero__bg-placeholder">[CONTACT_HERO_IMAGE]</div>
     </div>
-    <div class="hero__overlay" style="background: linear-gradient(180deg, rgba(28,28,28,0.1) 0%, rgba(28,28,28,0.4) 100%);"></div>
+    <div class="hero__overlay"></div>
 
     <div class="hero__content hero__content--light">
-      <span class="label">Get in Touch</span>
+      <span class="label label--light">Get in Touch</span>
       <h1>Let's Connect</h1>
       <p class="hero__tagline">For partnerships, hosting, and donation inquiries</p>
     </div>
@@ -87,19 +71,46 @@
 
 
   <!-- ========== CONTACT SECTION ========== -->
-  <section class="section section--large section--cream">
+  <section class="section section--cream">
     <div class="container">
 
       <div class="contact-layout">
 
-        <!-- Form -->
-        <div class="form-wrapper reveal">
-          <span class="label">Send an Inquiry</span>
-          <h2 style="margin-bottom: var(--space-xs);">We'd Love to Hear From You</h2>
-          <p class="text-muted" style="margin-bottom: var(--space-lg);">
+        <!-- Left: Info -->
+        <div class="contact-info-col reveal">
+          <span class="label">Start a Conversation</span>
+          <h2>We'd Love to Hear From You</h2>
+          <div class="divider"></div>
+          <p>
             Whether you're interested in hosting, partnership, or supporting The Giving Room through donation -- we're here for the conversation.
           </p>
 
+          <div class="contact-details">
+            <div class="contact-details__item">
+              <span class="contact-details__label">Email</span>
+              <a href="mailto:[CONTACT_EMAIL]" class="contact-details__value">[CONTACT_EMAIL]</a>
+            </div>
+
+            <div class="contact-details__item">
+              <span class="contact-details__label">Inquiries</span>
+              <span class="contact-details__value">Partnerships, hosting, donations</span>
+            </div>
+
+            <div class="contact-details__item">
+              <span class="contact-details__label">Response Time</span>
+              <span class="contact-details__value">We typically respond within 48 hours</span>
+            </div>
+          </div>
+
+          <div class="contact-hosting-box">
+            <h3>Want to Host?</h3>
+            <p>Learn more about what it takes to bring The Giving Room to your community.</p>
+            <a href="host.html" class="btn--link btn--link--gold">View Hosting Details</a>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form-col reveal reveal-delay-2">
           <form id="contactForm" action="#" method="POST" novalidate>
 
             <div class="form-group">
@@ -113,7 +124,7 @@
             </div>
 
             <div class="form-group">
-              <label for="organization">Organization / Venue</label>
+              <label for="organization">Organization <span class="optional">(optional)</span></label>
               <input type="text" id="organization" name="organization" placeholder="Your organization or venue name">
             </div>
 
@@ -134,43 +145,12 @@
             </div>
 
             <div class="form-submit">
-              <button type="submit" class="btn btn--primary">Send Inquiry</button>
+              <button type="submit" class="btn btn--primary btn--full">Send Inquiry</button>
             </div>
 
-            <div class="form-message" aria-live="polite"></div>
+            <div class="form-message" id="formMessage" aria-live="polite"></div>
 
           </form>
-        </div>
-
-        <!-- Contact Info Sidebar -->
-        <div class="reveal reveal-delay-2">
-          <div class="contact-info">
-            <h3>Reach Out Directly</h3>
-            <div class="divider"></div>
-
-            <div class="contact-info__item" style="margin-top: var(--space-md);">
-              <strong style="display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 4px;">Email</strong>
-              <a href="mailto:[CONTACT_EMAIL]">[CONTACT_EMAIL]</a>
-            </div>
-
-            <div class="contact-info__item" style="margin-top: var(--space-md);">
-              <strong style="display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 4px;">Inquiries</strong>
-              Partnerships, hosting, donations
-            </div>
-
-            <div class="contact-info__item" style="margin-top: var(--space-md);">
-              <strong style="display: block; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 4px;">Response Time</strong>
-              We typically respond within 48 hours
-            </div>
-          </div>
-
-          <div style="padding: var(--space-lg); background-color: var(--color-text); color: var(--color-cream); margin-top: 1px;">
-            <h3 style="font-size: 1.3rem; margin-bottom: var(--space-sm);">Want to Host?</h3>
-            <p style="color: var(--color-muted); font-size: 0.95rem; margin-bottom: var(--space-md);">
-              Learn more about what it takes to bring The Giving Room to your community.
-            </p>
-            <a href="host.html" class="btn--link" style="color: var(--color-gold);">View Hosting Details</a>
-          </div>
         </div>
 
       </div>
@@ -183,11 +163,11 @@
   <footer class="site-footer">
     <div class="container container--wide">
       <div class="footer__top">
-        <div>
+        <div class="footer__brand-col">
           <div class="footer__brand">The Giving Room</div>
           <p class="footer__tagline">A boutique dignity experience. Shopping, reflection, prompt cards, and presence -- offered with generosity and intention.</p>
         </div>
-        <nav class="footer__nav">
+        <nav class="footer__nav" aria-label="Footer navigation">
           <a href="index.html">Home</a>
           <a href="what-it-is.html">What It Is</a>
           <a href="host.html">Host</a>

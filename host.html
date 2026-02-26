@@ -15,7 +15,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
@@ -27,18 +27,18 @@
 <body>
 
   <!-- ========== HEADER ========== -->
-  <header class="site-header">
-    <div class="container container--wide">
+  <header class="site-header" id="siteHeader">
+    <div class="header__inner">
       <a href="index.html" class="site-logo">The <span>Giving</span> Room</a>
 
-      <nav class="nav-desktop">
+      <nav class="nav-desktop" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="what-it-is.html">What It Is</a>
         <a href="host.html" class="active">Host</a>
         <a href="contact.html">Contact</a>
       </nav>
 
-      <button class="hamburger" aria-label="Toggle navigation">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -46,8 +46,8 @@
     </div>
   </header>
 
-  <!-- Mobile Nav -->
-  <nav class="nav-mobile">
+  <!-- Mobile Nav Overlay -->
+  <nav class="nav-mobile" id="navMobile" aria-label="Mobile navigation">
     <a href="index.html">Home</a>
     <a href="what-it-is.html">What It Is</a>
     <a href="host.html">Host</a>
@@ -63,7 +63,7 @@
     <div class="hero__overlay"></div>
 
     <div class="hero__content hero__content--light">
-      <span class="label">Host</span>
+      <span class="label label--light">Host</span>
       <h1>Bring The Giving Room<br>to Your Community</h1>
       <p class="hero__tagline">A curated experience, designed to travel.</p>
     </div>
@@ -71,12 +71,12 @@
 
 
   <!-- ========== INTRO ========== -->
-  <section class="section section--large section--cream">
+  <section class="section section--cream">
     <div class="container container--narrow text-center reveal">
       <span class="label">The Invitation</span>
       <h2>Your Space. Our Experience.</h2>
       <div class="divider divider--center divider--wide"></div>
-      <p class="large-body" style="margin-top: var(--space-md);">
+      <p class="lead-text lead-text--centered">
         The Giving Room is a portable, curated experience designed to transform any space into a sanctuary of dignity, generosity, and connection. Whether you gather ten or ten thousand, we bring the room to you.
       </p>
     </div>
@@ -84,16 +84,15 @@
 
 
   <!-- ========== WHAT HOSTING INCLUDES ========== -->
-  <section class="section section--large section--light">
+  <section class="section section--light">
     <div class="container">
-
       <div class="content-block reveal">
         <div class="content-block__text">
           <span class="label">What's Included</span>
           <h2>Everything You Need</h2>
           <div class="divider"></div>
           <p>
-            [HOSTING_INCLUDES_TEXT]
+            When you host The Giving Room, we handle the details so you can focus on your community. Every element is designed, delivered, and facilitated by our team.
           </p>
 
           <div class="includes-list">
@@ -108,53 +107,49 @@
           </div>
         </div>
         <div class="content-block__image">
-          <div class="img-placeholder img-placeholder--tall">[HOSTING_IMAGE]</div>
+          <div class="img-placeholder img-placeholder--portrait">[HOSTING_IMAGE]</div>
         </div>
       </div>
-
     </div>
   </section>
 
 
   <!-- ========== SPACE REQUIREMENTS ========== -->
-  <section class="section section--large section--cream">
+  <section class="section section--cream">
     <div class="container">
-
       <div class="content-block content-block--reverse reveal">
         <div class="content-block__text">
           <span class="label">Requirements</span>
           <h2>What We Need From You</h2>
           <div class="divider"></div>
           <p>
-            [SPACE_NEEDS_TEXT]
-          </p>
-          <p style="margin-top: var(--space-sm);">
             A clean, accessible indoor space with room for guests to move comfortably. We handle the transformation -- you provide the venue and your community. Minimum 500 sq ft recommended, with access to power outlets and natural light preferred.
           </p>
-          <p style="margin-top: var(--space-sm);">
+          <p>
             We work with you to adapt the experience to your space, your audience, and your vision.
           </p>
         </div>
         <div class="content-block__image">
-          <div class="img-placeholder img-placeholder--tall">[SPACE_IMAGE]</div>
+          <div class="img-placeholder img-placeholder--portrait">[SPACE_IMAGE]</div>
         </div>
       </div>
-
     </div>
   </section>
 
 
   <!-- ========== VENUE TYPES ========== -->
-  <section class="section section--large section--light">
+  <section class="section section--light">
     <div class="container text-center reveal">
       <span class="label">Where We Go</span>
       <h2>Made for Your Space</h2>
-      <p class="large-body" style="max-width: 600px; margin: var(--space-md) auto 0;">
+      <p class="lead-text lead-text--centered">
         The Giving Room is designed to meet your community exactly where they are.
       </p>
     </div>
 
-    <div class="container" style="margin-top: var(--space-lg);">
+    <div class="spacer spacer--lg"></div>
+
+    <div class="container">
       <div class="venue-grid stagger-children">
 
         <div class="venue-card">
@@ -203,34 +198,27 @@
 
 
   <!-- ========== PRICING / INQUIRY ========== -->
-  <section class="section section--large section--cream">
+  <section class="section section--cream">
     <div class="container container--narrow text-center reveal">
       <span class="label">Investment</span>
       <h2>Pricing &amp; Partnership</h2>
       <div class="divider divider--center divider--wide"></div>
-      <p class="large-body" style="margin-top: var(--space-md);">
-        [PRICING_TEXT]
+      <p class="lead-text lead-text--centered">
+        Every Giving Room experience is customized to your space, your community, and your goals. We offer flexible pricing for nonprofits, schools, and community organizations.
       </p>
-      <p style="margin-top: var(--space-sm); color: var(--color-brown);">
-        Every Giving Room experience is customized to your space, your community, and your goals. We offer flexible pricing for nonprofits, schools, and community organizations. Reach out to start the conversation.
+      <p class="text-muted" style="margin: 1.5rem auto 0; max-width: 55ch;">
+        Reach out to start the conversation. We'll design something meaningful together.
       </p>
-      <div style="margin-top: var(--space-lg);">
-        <a href="contact.html" class="btn btn--primary">Request to Host</a>
-      </div>
+      <div class="spacer spacer--lg"></div>
+      <a href="contact.html" class="btn btn--primary">Request to Host</a>
     </div>
-  </section>
-
-
-  <!-- ========== FULL WIDTH IMAGE ========== -->
-  <section>
-    <div class="img-placeholder img-placeholder--hero" style="min-height: 350px;">[HOST_ATMOSPHERIC_IMAGE]</div>
   </section>
 
 
   <!-- ========== CTA BANNER ========== -->
   <section class="cta-banner reveal">
-    <div class="container">
-      <span class="label">Take the next step</span>
+    <div class="container text-center">
+      <span class="label label--gold">Take the Next Step</span>
       <h2>Let's Create This Together</h2>
       <p>Tell us about your community, your space, and your vision. We'll design an experience that honors everyone in the room.</p>
       <a href="contact.html" class="btn btn--gold">Request to Host</a>
@@ -242,11 +230,11 @@
   <footer class="site-footer">
     <div class="container container--wide">
       <div class="footer__top">
-        <div>
+        <div class="footer__brand-col">
           <div class="footer__brand">The Giving Room</div>
           <p class="footer__tagline">A boutique dignity experience. Shopping, reflection, prompt cards, and presence -- offered with generosity and intention.</p>
         </div>
-        <nav class="footer__nav">
+        <nav class="footer__nav" aria-label="Footer navigation">
           <a href="index.html">Home</a>
           <a href="what-it-is.html">What It Is</a>
           <a href="host.html">Host</a>

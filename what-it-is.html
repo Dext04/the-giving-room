@@ -15,7 +15,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 
   <!-- Styles -->
   <link rel="stylesheet" href="css/style.css">
@@ -27,18 +27,18 @@
 <body>
 
   <!-- ========== HEADER ========== -->
-  <header class="site-header">
-    <div class="container container--wide">
+  <header class="site-header" id="siteHeader">
+    <div class="header__inner">
       <a href="index.html" class="site-logo">The <span>Giving</span> Room</a>
 
-      <nav class="nav-desktop">
+      <nav class="nav-desktop" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="what-it-is.html" class="active">What It Is</a>
         <a href="host.html">Host</a>
         <a href="contact.html">Contact</a>
       </nav>
 
-      <button class="hamburger" aria-label="Toggle navigation">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -46,8 +46,8 @@
     </div>
   </header>
 
-  <!-- Mobile Nav -->
-  <nav class="nav-mobile">
+  <!-- Mobile Nav Overlay -->
+  <nav class="nav-mobile" id="navMobile" aria-label="Mobile navigation">
     <a href="index.html">Home</a>
     <a href="what-it-is.html">What It Is</a>
     <a href="host.html">Host</a>
@@ -58,140 +58,131 @@
   <!-- ========== HERO ========== -->
   <section class="hero hero--medium">
     <div class="hero__bg">
-      <div class="hero__bg-placeholder">[WHAT_IT_IS_HERO_IMAGE]</div>
+      <div class="hero__bg-placeholder">[WHAT_IT_IS_HERO]</div>
     </div>
     <div class="hero__overlay"></div>
 
     <div class="hero__content hero__content--light">
-      <span class="label">What It Is</span>
+      <span class="label label--light">What It Is</span>
       <h1>More Than an Event.<br>An Experience.</h1>
     </div>
   </section>
 
 
   <!-- ========== A DIGNITY EXPERIENCE ========== -->
-  <section class="section section--large section--cream">
+  <section class="section section--cream">
     <div class="container">
-
       <div class="content-block reveal">
         <div class="content-block__text">
           <span class="label">The Heart</span>
           <h2>A Dignity Experience</h2>
           <div class="divider"></div>
-          <p class="large-body">
-            [DIGNITY_EXPERIENCE_TEXT]
+          <p class="lead-text">
+            The Giving Room is a carefully designed space where every detail exists to honor the guest. It is not charity -- it is community. It is not handout -- it is invitation.
           </p>
-          <p style="margin-top: var(--space-sm);">
-            The Giving Room is a carefully designed space where every detail exists to honor the guest. It is not charity -- it is community. It is not handout -- it is invitation. Every person who enters is treated as someone who matters, because they do.
+          <p>
+            Every person who enters is treated as someone who matters, because they do. The room is set with intention, the clothing is curated with care, and the atmosphere holds space for every guest to feel welcome, seen, and dignified.
           </p>
         </div>
         <div class="content-block__image">
-          <div class="img-placeholder img-placeholder--tall">[DIGNITY_IMAGE]</div>
+          <div class="img-placeholder img-placeholder--portrait">[DIGNITY_IMAGE]</div>
         </div>
       </div>
-
     </div>
   </section>
 
 
   <!-- ========== A COMMUNITY OFFERING ========== -->
-  <section class="section section--large section--light">
+  <section class="section section--light">
     <div class="container">
-
       <div class="content-block content-block--reverse reveal">
         <div class="content-block__text">
           <span class="label">The Practice</span>
           <h2>A Community Offering</h2>
           <div class="divider"></div>
-          <p class="large-body">
-            [COMMUNITY_OFFERING_TEXT]
+          <p class="lead-text">
+            The Giving Room is powered by the generosity of a community -- those who donate, those who host, and those who show up with open hands.
           </p>
-          <p style="margin-top: var(--space-sm);">
-            The Giving Room is powered by the generosity of a community -- those who donate, those who host, and those who show up with open hands. It is a circle of care, held together by the belief that everyone deserves beauty, choice, and belonging.
+          <p>
+            It is a circle of care, held together by the belief that everyone deserves beauty, choice, and belonging. When a community gives together, something extraordinary happens -- not just for the guest, but for everyone in the room.
           </p>
         </div>
         <div class="content-block__image">
-          <div class="img-placeholder img-placeholder--tall">[COMMUNITY_IMAGE]</div>
+          <div class="img-placeholder img-placeholder--portrait">[COMMUNITY_IMAGE]</div>
         </div>
       </div>
-
     </div>
   </section>
 
 
-  <!-- ========== QUOTE INTERLUDE ========== -->
-  <section class="section section--dark" style="padding: var(--space-2xl) 0;">
-    <div class="container container--narrow text-center reveal">
-      <blockquote style="border: none; text-align: center; color: var(--color-cream); opacity: 0.9;">
-        "Dignity is not something you give someone. It's something you recognize in them."
+  <!-- ========== QUOTE ========== -->
+  <section class="quote-section reveal">
+    <div class="container container--narrow">
+      <blockquote class="pull-quote">
+        <p>"Dignity is not something you give someone. It's something you recognize in them."</p>
+        <cite>The Giving Room</cite>
       </blockquote>
     </div>
   </section>
 
 
-  <!-- ========== WHAT HAPPENS INSIDE ========== -->
-  <section class="section section--large section--cream">
+  <!-- ========== THE FOUR PILLARS ========== -->
+  <section class="section section--cream">
     <div class="container text-center reveal">
       <span class="label">The Experience</span>
       <h2>What Happens Inside</h2>
-      <p class="large-body" style="max-width: 600px; margin: var(--space-md) auto 0;">
+      <p class="lead-text lead-text--centered">
         Four elements come together to create something greater than the sum of its parts.
       </p>
     </div>
 
-    <div class="container" style="margin-top: var(--space-lg);">
-      <div class="experience-grid stagger-children">
+    <div class="spacer spacer--lg"></div>
+
+    <div class="container">
+      <div class="pillars-grid stagger-children">
 
         <!-- Shopping -->
-        <div class="experience-card">
-          <div class="experience-card__icon">S</div>
+        <div class="pillar-card">
+          <div class="pillar-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </div>
           <h3>Shopping</h3>
           <p>
-            [SHOPPING_TEXT]
-          </p>
-          <p style="margin-top: var(--space-xs);">
             Guests browse curated clothing, accessories, and personal items -- choosing pieces that speak to them. There are no tickets, no limits on dignity. Just the freedom to choose beautifully.
           </p>
-          <div class="img-placeholder">[SHOPPING_IMAGE]</div>
         </div>
 
         <!-- Reflection -->
-        <div class="experience-card">
-          <div class="experience-card__icon">R</div>
+        <div class="pillar-card">
+          <div class="pillar-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
           <h3>Reflection</h3>
           <p>
-            [REFLECTION_TEXT]
-          </p>
-          <p style="margin-top: var(--space-xs);">
             Quiet spaces within The Giving Room invite guests to pause, breathe, and settle into the experience. A moment of stillness in the midst of generosity.
           </p>
-          <div class="img-placeholder">[REFLECTION_IMAGE]</div>
         </div>
 
         <!-- Prompt Cards -->
-        <div class="experience-card">
-          <div class="experience-card__icon">P</div>
+        <div class="pillar-card">
+          <div class="pillar-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
           <h3>Prompt Cards</h3>
           <p>
-            [PROMPT_CARDS_TEXT]
+            Thoughtfully written prompts encourage guests and volunteers alike to connect with themselves, with each other, and with the meaning of the moment.
           </p>
-          <p style="margin-top: var(--space-xs);">
-            Thoughtfully written prompts encourage guests and volunteers alike to connect with themselves, with each other, and with the meaning of the moment. Conversation starters. Heart openers.
-          </p>
-          <div class="img-placeholder">[PROMPT_CARDS_IMAGE]</div>
         </div>
 
         <!-- Presence -->
-        <div class="experience-card">
-          <div class="experience-card__icon">&bull;</div>
+        <div class="pillar-card">
+          <div class="pillar-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
           <h3>Presence</h3>
           <p>
-            [PRESENCE_TEXT]
-          </p>
-          <p style="margin-top: var(--space-xs);">
             Above all, The Giving Room is a practice of being present -- for one another, for the moment, for the quiet truth that we all carry something worth honoring.
           </p>
-          <div class="img-placeholder">[PRESENCE_IMAGE]</div>
         </div>
 
       </div>
@@ -199,16 +190,10 @@
   </section>
 
 
-  <!-- ========== FULL WIDTH IMAGE BREAK ========== -->
-  <section>
-    <div class="img-placeholder img-placeholder--hero" style="min-height: 400px;">[ATMOSPHERIC_IMAGE]</div>
-  </section>
-
-
   <!-- ========== CTA BANNER ========== -->
   <section class="cta-banner reveal">
-    <div class="container">
-      <span class="label">Bring it to life</span>
+    <div class="container text-center">
+      <span class="label label--gold">Bring It to Life</span>
       <h2>Ready to Host?</h2>
       <p>The Giving Room is designed to travel. Bring this experience to your school, festival, wellness venue, or community space.</p>
       <a href="host.html" class="btn btn--gold">Host The Giving Room</a>
@@ -220,11 +205,11 @@
   <footer class="site-footer">
     <div class="container container--wide">
       <div class="footer__top">
-        <div>
+        <div class="footer__brand-col">
           <div class="footer__brand">The Giving Room</div>
           <p class="footer__tagline">A boutique dignity experience. Shopping, reflection, prompt cards, and presence -- offered with generosity and intention.</p>
         </div>
-        <nav class="footer__nav">
+        <nav class="footer__nav" aria-label="Footer navigation">
           <a href="index.html">Home</a>
           <a href="what-it-is.html">What It Is</a>
           <a href="host.html">Host</a>

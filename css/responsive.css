@@ -1,16 +1,17 @@
 /* ============================================
    THE GIVING ROOM - Responsive Stylesheet
+   Premium Breakpoint System
    ============================================ */
 
 /* ---------- Tablet (max-width: 1024px) ---------- */
 @media (max-width: 1024px) {
   :root {
-    --space-xl: 5rem;
-    --space-2xl: 7rem;
+    --space-xl: 4rem;
+    --space-2xl: 6rem;
   }
 
   .content-block {
-    gap: var(--space-md);
+    gap: var(--space-lg);
   }
 
   .venue-grid {
@@ -33,16 +34,39 @@
   .footer__nav {
     gap: var(--space-md);
   }
+
+  .contact-layout {
+    grid-template-columns: 1fr 340px;
+    gap: var(--space-lg);
+  }
 }
 
 
-/* ---------- Mobile Large (max-width: 768px) ---------- */
+/* ---------- Mobile (max-width: 768px) ---------- */
 @media (max-width: 768px) {
   :root {
-    --space-lg: 3rem;
-    --space-xl: 4rem;
+    --space-lg: 2.5rem;
+    --space-xl: 3.5rem;
     --space-2xl: 5rem;
     --header-height: 70px;
+    --container-padding: 1.5rem;
+  }
+
+  /* Typography adjustments for mobile - prevent overlap */
+  h1 { margin-bottom: 1.25rem; }
+  h2 { margin-bottom: 1.25rem; }
+  h3 { margin-bottom: 1rem; }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 100%;
+  }
+
+  .large-body {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 100%;
   }
 
   /* Navigation */
@@ -60,38 +84,47 @@
 
   /* Hero */
   .hero {
-    min-height: 80vh;
+    min-height: 75vh;
   }
 
   .hero--full {
-    min-height: 90vh;
+    min-height: 85vh;
   }
 
   .hero--medium {
-    min-height: 55vh;
+    min-height: 50vh;
   }
 
-  /* Content Blocks */
+  .hero__content {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  /* Content Blocks - Stack vertically */
   .content-block {
     grid-template-columns: 1fr;
     gap: var(--space-md);
   }
 
-  .content-block--reverse {
-    direction: ltr;
-  }
-
-  .content-block__image {
+  .content-block--reverse .content-block__image {
     order: -1;
   }
 
+  .content-block__text {
+    padding: 0;
+  }
+
+  .content-block__text p {
+    max-width: 100%;
+  }
+
   .content-block__image .img-placeholder {
-    min-height: 320px;
+    min-height: 300px;
   }
 
   /* Photo Grid */
   .photo-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
   }
 
   .photo-grid__item:nth-child(1) .img-placeholder,
@@ -104,16 +137,22 @@
   /* Experience Grid */
   .experience-grid {
     grid-template-columns: 1fr;
+    margin-top: var(--space-lg);
+  }
+
+  .experience-card {
+    padding: var(--space-md);
   }
 
   /* Venue Grid */
   .venue-grid {
     grid-template-columns: 1fr 1fr;
     gap: var(--space-sm);
+    margin-top: var(--space-lg);
   }
 
   .venue-card {
-    padding: var(--space-md);
+    padding: var(--space-md) var(--space-sm);
   }
 
   /* Includes List */
@@ -121,10 +160,22 @@
     grid-template-columns: 1fr;
   }
 
-  /* Form */
+  /* Contact Layout - Stack */
   .contact-layout {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
+  }
+
+  /* Divider */
+  .divider {
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-sm);
+  }
+
+  /* Blockquote */
+  blockquote {
+    padding-left: var(--space-sm);
+    margin: var(--space-md) 0;
   }
 
   /* Footer */
@@ -139,37 +190,65 @@
     gap: var(--space-sm);
   }
 
-  /* Blockquote */
-  blockquote {
-    padding-left: var(--space-sm);
-    margin: var(--space-md) 0;
+  .footer__tagline {
+    max-width: 100%;
+  }
+
+  /* Quote section */
+  .quote-section {
+    padding: var(--space-xl) 0;
+  }
+
+  .quote-section blockquote {
+    padding: 0 var(--space-sm);
+  }
+
+  /* CTA Banner */
+  .cta-banner {
+    padding: var(--space-xl) var(--space-sm);
+  }
+
+  /* Buttons - larger touch targets on mobile */
+  .btn {
+    padding: 0.9rem 2rem;
+    font-size: 0.76rem;
+    min-height: 48px;
   }
 }
 
 
-/* ---------- Mobile Small (max-width: 480px) ---------- */
+/* ---------- Small Mobile (max-width: 480px) ---------- */
 @media (max-width: 480px) {
   :root {
-    --space-lg: 2.5rem;
-    --space-xl: 3.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
     --space-2xl: 4rem;
-  }
-
-  .container {
-    padding: 0 var(--space-sm);
+    --container-padding: 1.25rem;
   }
 
   .hero {
-    min-height: 75vh;
+    min-height: 70vh;
   }
 
   .hero--full {
-    min-height: 85vh;
+    min-height: 80vh;
   }
 
-  /* Photo grid single column */
+  .hero--medium {
+    min-height: 45vh;
+  }
+
+  /* Brand mark smaller */
+  .brand-mark--large {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+  }
+
+  .hero__tagline {
+    font-size: 0.95rem;
+  }
+
+  /* Photo grid keeps 2 columns */
   .photo-grid {
-    grid-template-columns: repeat(2, 1fr);
     gap: 3px;
   }
 
@@ -178,7 +257,7 @@
     grid-template-columns: 1fr;
   }
 
-  /* Buttons full width on small screens */
+  /* Full width buttons on smallest screens */
   .btn {
     width: 100%;
     text-align: center;
@@ -186,15 +265,6 @@
 
   .hero__cta .btn {
     width: auto;
-  }
-
-  /* Smaller hero content */
-  .brand-mark--large {
-    font-size: clamp(2.4rem, 10vw, 3.5rem);
-  }
-
-  .hero__tagline {
-    font-size: 1rem;
   }
 
   /* Experience cards */
@@ -208,9 +278,9 @@
     gap: var(--space-sm);
   }
 
-  /* CTA Banner */
-  .cta-banner {
-    padding: var(--space-xl) var(--space-sm);
+  /* Nav mobile links smaller */
+  .nav-mobile a {
+    font-size: 1.8rem;
   }
 }
 
@@ -276,5 +346,10 @@
 
   .section {
     padding: 2rem 0;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
